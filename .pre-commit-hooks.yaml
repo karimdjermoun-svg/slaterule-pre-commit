@@ -1,0 +1,15 @@
+- id: slaterule-domain-check
+  name: SlateRule 6-Instrument Domain Compliance Check
+  description: Runs a live keyless 6-instrument compliance check (DMARC, EAA/WCAG, PCI SRI, Trust Center, Breach Exposure, CRA SBOM) via slaterule.com and optionally enforces a minimum composite score.
+  entry: slaterule-domain-check
+  language: python
+  pass_filenames: false
+  always_run: true
+
+- id: slaterule-security-badge
+  name: SlateRule Live Trust Badge & SECURITY.md Check
+  description: Verifies that SECURITY.md or README.md embeds a live SlateRule Badge Studio SVG (/badge/<domain>.svg) and can scaffold an RFC 9116-aligned security verification block.
+  entry: slaterule-security-badge
+  language: python
+  types: [markdown]
+  files: '^(SECURITY|README)\.md$'
